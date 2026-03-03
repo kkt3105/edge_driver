@@ -1,0 +1,150 @@
+name: hyundai_wallpad_main
+components:
+- id: main
+  capabilities:
+  - id: refresh
+    version: 1
+  categories:
+  - name: Switch
+
+preferences:
+  - name: "rs485IP"
+    title: "RS485 서버 IP"
+    description: "EW-11 등 RS-485 to Ethernet 변환기의 IP 주소"
+    required: true
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "192.168.0.57"
+
+  - name: rs485Port
+    title: "RS-485 Server Port"
+    description: "Port of the EW-11 (Default: 0, 0 means do not connect)"
+    required: true
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 65535
+      default: 0
+  - name: debugLog
+    title: "디버그 로그 출력"
+    description: "드라이버의 상세 통신 로그를 출력합니다. 개발/문제 해결 시 켭니다."
+    required: false
+    preferenceType: boolean
+    definition:
+      default: true
+  - name: txDelay
+    title: "tx_delay (ms)"
+    description: "패킷 전송 간의 지연 시간을 설정합니다. 충돌 방지에 유리합니다."
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 5000
+      default: 100
+  - name: packetRetry
+    title: "패킷 재전송 횟수"
+    description: "명령 패킷 전송 후 응답이 없을 때 재시도하는 횟수입니다."
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 10
+      default: 10
+
+
+
+  - name: "roomNames"
+    title: "방 이름 설정"
+    description: "방 이름을 순차적으로 쉼표(,)로 구분지어 입력하세요. (예: 거실, 안방, 침실1)"
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "거실,안방,서재,작은방,주방"
+
+  - name: "useLight"
+    title: "전등 사용"
+    description: "전등 제어 기기를 생성합니다."
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true
+
+  - name: "lightCounts"
+    title: "전등 개수 설정"
+    description: "방 순서대로 전등 개수를 쉼표로 구분하여 입력하세요. (예: 2, 2, 2, 2)"
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "3,2,2,2,3"
+
+  - name: "useOutlet"
+    title: "콘센트 사용"
+    description: "콘센트 제어 기기를 생성합니다."
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true
+
+  - name: "outletCounts"
+    title: "콘센트 개수 설정"
+    description: "방 순서대로 콘센트 개수를 쉼표로 구분하여 입력하세요. (예: 2, 2, 2, 2)"
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "2,2,2,2,2"
+
+  - name: "useHeating"
+    title: "난방 사용"
+    description: "난방(온도조절기) 제어 기기를 생성합니다."
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true
+
+  - name: "heatingCount"
+    title: "난방 개수"
+    description: "생성할 난방 기기의 총 개수를 입력하세요."
+    required: true
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 10
+      default: 4
+
+  - name: "useAircon"
+    title: "에어컨 사용"
+    description: "에어컨 제어 기기를 생성합니다."
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true
+
+  - name: "airconCount"
+    title: "에어컨 개수"
+    description: "생성할 에어컨 기기의 총 개수를 입력하세요."
+    required: true
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 10
+      default: 4
+
+  - name: "useVentilator"
+    title: "환풍기 사용"
+    description: "환풍기 제어 기기를 생성합니다."
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true
+
+  - name: "useElevator"
+    title: "엘리베이터 사용"
+    description: "엘리베이터 호출 기기를 생성합니다."
+    required: true
+    preferenceType: boolean
+    definition:
+      default: true

@@ -1,0 +1,5 @@
+name: "Hyundai Wallpad RS-485"
+packageKey: "hyundai-wallpad-rs485-v2"
+permissions:
+  lan: {}
+  discovery: {}

@@ -1,0 +1,21 @@
+name: hyundai_elevator
+components:
+- id: main
+  capabilities:
+  - id: switch
+    version: 1
+  - id: momentary
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: Elevator
+preferences:
+  - name: customPayload
+    title: Custom RS-485 Payload (Hex)
+    description: "전송할 Raw 헥사(빈칸 구분) 입력 시 체크섬 계산 없이 그대로 전송됩니다. 예: F7 0B 01 34 04 41 10 00 06 9A EE"
+    required: false
+    preferenceType: string
+    definition:
+      stringType: text
+      default: "F7 0B 01 34 04 41 10 00 06 9A EE"
